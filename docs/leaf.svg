@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs><g id="leaf"><path d="M0 0Q-120-120 0-190Q120-120 0 0ZM0 0V-185M0-25l-40-45M0-45l-49-50M0-65l-49-50M0-85l-38-42M0-105l-32-38M0-125l-20-28M0-25l40-45M0-45l49-50M0-65l49-50M0-85l38-42M0-105l32-38M0-125l20-28"/></g></defs>
+<g stroke="#978758" stroke-width="4" opacity=".14" fill="none"><path d="M420 410Q220 350 130 140"/><use href="#leaf" transform="translate(340 372) rotate(-75)"/><use href="#leaf" transform="translate(340 372) rotate(-5)"/><use href="#leaf" transform="translate(205 265) rotate(-76) scale(.9)"/><use href="#leaf" transform="translate(205 265) rotate(5)"/><use href="#leaf" transform="translate(152 186) rotate(-28) scale(.85)"/></g></svg>
