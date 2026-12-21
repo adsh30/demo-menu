@@ -15,11 +15,11 @@ small{text-transform:uppercase;letter-spacing:.21em;font:800 11px Manrope;letter
 #open{position:absolute;left:50%;transform:translateX(-50%)}
 #order b,#add{background:var(--olive);color:var(--cream);border-radius:50px}
 #order b{padding:4px;min-width:26px;font-size:13px}
-main{position:relative;display:flex;align-items:center;min-height:520px}
+main{position:relative;display:flex;align-items:center;min-height:520px;padding:22px 1vw;cursor:pointer;touch-action:pan-y pinch-zoom}
 #copy{pointer-events:none;z-index:1}
 #type{display:flex;align-items:center;gap:14px}
 #type:before{content:'';width:43px;height:1px;background:currentColor}
-h1,h2{font:400 min(10.4vw,17vh)/1.02 Anton;text-transform:uppercase;letter-spacing:-.025em;margin:.19em 0}
+h1,h2{font:400 min(9.6vw,17vh)/1.02 Anton;text-transform:uppercase;letter-spacing:-.025em;margin:.19em 0}
 p{color:#44452e;line-height:1.6;font-weight:500}
 main p{max-width:min(35vw,410px);min-height:3.2em}
 .actions{margin-top:3vh;gap:32px;pointer-events:auto;width:fit-content}
@@ -27,15 +27,15 @@ strong{font-size:34px}
 #add,section>button{padding:14px 26px;font-weight:800;gap:24px}
 #add span{font-size:22px;line-height:1}
 #add:hover{background:var(--ink)}
-#zoom{position:absolute;width:min(52vw,75vh);right:-2vw;cursor:zoom-in}
+#photo{position:absolute;width:min(46vw,72vh);right:1vw}
 img{width:100%;transition:transform .65s}
-#zoom:hover img{transform:scale(1.03)}
+#photo:hover img{transform:scale(1.03)}
 footer{border-top:1px solid #39251f40;z-index:2}
 nav{overflow:auto;white-space:nowrap;gap:clamp(18px,2vw,36px);font-size:14px;color:#47452e;scrollbar-width:thin;scrollbar-color:#695944 transparent}
 nav button{padding:12px 0;border-bottom:2px solid transparent}
 nav button[aria-current=true]{border-color:currentColor}
 #controls{gap:10px}
-#controls button,dialog header button,article button{justify-content:center;width:46px;height:46px;border:1px solid #ffffff50;border-radius:50%;font:24px Arial}
+dialog header button,article button{justify-content:center;width:46px;height:46px;border:1px solid #ffffff50;border-radius:50%;font:24px Arial}
 #controls small{white-space:nowrap;margin-right:10px}
 dialog{background:#e5edc9 url(leaf.svg) right bottom/70% auto no-repeat;color:var(--ink);border:none;width:min(720px,96vw);padding:0;max-height:92svh}
 dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
@@ -56,35 +56,50 @@ body{padding:0 6vw}
 #logo{font-size:22px}#logo svg{width:32px}#logo small{font-size:6px}
 #order span{display:none}header button{font-size:13px;gap:7px}
 #open{position:static;transform:none;margin-left:auto}
-main{display:block;min-height:calc(51vw + min(78vw,36svh) + 172px)}
-#copy{position:relative;text-align:center}
+main{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto auto auto auto;align-content:center;min-height:auto;text-align:center;padding:8px 0 24px}
+#copy{display:contents}
+#type{grid-row:1}
+h1{grid-row:2}
+main p{grid-row:4}
+.actions{grid-row:5}
 #type,.actions{justify-content:center;margin-inline:auto}
 #type{font-size:9px}#type:before{display:none}
-h1{font-size:18vw;line-height:1;margin:.12em 0 0}
-#zoom{width:min(88vw,42svh);top:calc(36vw + 7px);right:50%;transform:translateX(50%);z-index:1}
-main p{max-width:100%;margin:calc(min(88vw,42svh) - 10px) auto 0;font-size:14px}
+h1{font-size:min(17vw,9svh);line-height:1;margin:.12em 0 0}
+#photo,.arrow{grid-area:3/1}
+#photo{position:static;width:min(77vw,38svh);justify-self:center;aspect-ratio:1}
+#photo img{height:100%;object-fit:contain}
+main .arrow{position:relative;inset:auto}
+main #prev{justify-self:start;left:-5vw}
+main #next{justify-self:end;right:-5vw}
+main p{max-width:100%;margin:4px auto 0;font-size:14px}
 .actions{margin-top:12px}strong{font-size:28px}
-footer{flex-direction:column;padding:12px 0 22px;gap:10px}
-nav{width:100%}#controls{width:100%}#controls small{margin-right:auto}
+footer{padding:8px 0;gap:8px}
+nav{width:100%}#controls{gap:0}#controls small{font-size:10px;letter-spacing:.08em;margin:0}
 header{padding:22px 0}article{font-size:14px;gap:6px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}#zoom:hover img{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#photo:hover img{transform:none}}
 body{grid-template-columns:minmax(0,1fr)}
 
-@media(max-width:760px){
- main{min-height:auto}
- h1{font-size:17vw}
- #zoom{top:calc(34vw + 12px)}
- main p{margin-top:min(88vw,42svh)}
-}
+
 section nav{flex-wrap:wrap;gap:4px 18px}
 section nav button{padding:7px 0}
 footer nav{scrollbar-width:none}
-@media(max-width:760px){#controls{justify-content:center}#controls small{margin-right:12px}}
 
-#controls button{border-color:#39251f66}
-#controls button:hover{background:var(--olive);color:var(--cream)}
-#zoom{filter:drop-shadow(0 18px 14px #34200d40)}
+#zoom{justify-content:center;width:44px;height:44px}
+.arrow{position:absolute;z-index:3;width:46px;height:52px;justify-content:center;color:var(--olive);--dir:1}
+#prev{left:-4.8vw;--dir:-1}
+#next{right:-4.8vw}
+.arrow::before,.arrow::after{content:"";transition:transform .22s ease,opacity .22s ease}
+.arrow::before{position:absolute;width:39px;height:39px;border-radius:50%;background:var(--cream);opacity:.62;box-shadow:0 2px 10px #39251f18}
+.arrow::after{width:11px;height:11px;border:solid currentColor;border-width:2px 2px 0 0;transform:scaleX(var(--dir)) translateX(-2px) rotate(45deg)}
+@media(hover:hover){
+ .arrow:hover::before{opacity:1;transform:scale(1.1)}
+ .arrow:hover::after{transform:scaleX(var(--dir)) translateX(1px) rotate(45deg)}
+}
+.arrow:active::before{opacity:1;transform:scale(.9)}
+.arrow:active::after{transform:scaleX(var(--dir)) translateX(2px) rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.arrow::before,.arrow::after{transition:none}}
+#photo{filter:drop-shadow(0 18px 14px #34200d40)}
 /* Recortes de presentación definidos en porcentajes del cuadro original. */
 img[src$="/burger.webp"]{clip-path:polygon(5% 41%,6% 36%,9% 29%,13% 24%,19% 19%,28% 14%,40% 10.5%,50% 9.5%,62% 11%,71% 14%,78% 18%,84% 24%,89% 32%,91.5% 39%,91% 42%,88% 44%,92% 49%,92% 53%,97% 56%,96% 59%,93% 60%,96% 63%,97% 69%,95% 71%,92% 71%,91% 78%,88% 84%,82% 87%,70% 89%,56% 90%,40% 90%,25% 89%,13% 86%,8% 83%,5% 75%,5% 71%,2% 69%,3% 65%,6% 60%,2% 59%,4% 54%,7% 52%,5% 49%,9% 44%)}
 img[src$="/0.webp"],img[src$="/1.webp"],img[src$="/2.webp"]{clip-path:ellipse(43.8% 43.5% at 49% 50%)}
