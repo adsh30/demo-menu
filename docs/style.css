@@ -1,43 +1,43 @@
 @font-face{font-family:Anton;src:url(assets/anton-latin-400-normal.woff2)}
 @font-face{font-family:Manrope;src:url(assets/manrope-latin-wght-normal.woff2);font-weight:200 800}
 *{box-sizing:border-box}
-:root{--cream:#f7eedb;--gold:#d3b87f;--ink:#39251f}
-body{margin:0;background:black;color:var(--cream);font:600 16px Manrope,sans-serif;padding:0 5vw;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
+:root{--cream:#f7eedb;--pistachio:#d8e8ae;--olive:#415827;--ink:#39251f}
+body{margin:0;background:var(--pistachio);color:var(--ink);font:600 16px Manrope,sans-serif;padding:0 5vw;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto}
 header,footer,button,a,nav,#controls,.actions,article{display:flex;align-items:center;gap:1rem}
 header,footer{justify-content:space-between;padding:3.7vh 0}
 button,a{cursor:pointer;color:inherit;background:none;border:none;font:inherit;text-decoration:none;padding:0;transition:.25s}
-button:hover,a:hover,button[aria-current=true]{color:var(--gold)}
+button:hover,a:hover,button[aria-current=true]{color:var(--olive)}
 svg{width:21px;stroke:currentColor;fill:none;stroke-width:1.6}
 #logo{font:30px Georgia;gap:9px;letter-spacing:-1.4px}
-#logo svg{width:44px;color:var(--gold)}
-small{text-transform:uppercase;letter-spacing:.21em;font:800 11px Manrope;letter-spacing:.2em;color:var(--gold)}
+#logo svg{width:44px;color:var(--olive)}
+small{text-transform:uppercase;letter-spacing:.21em;font:800 11px Manrope;letter-spacing:.2em;color:var(--olive)}
 #logo small{display:block;font-size:8px;letter-spacing:.36em;text-align:center}
 #open{position:absolute;left:50%;transform:translateX(-50%)}
-#order b,#add{background:var(--gold);color:#1d130c;border-radius:50px}
+#order b,#add{background:var(--olive);color:var(--cream);border-radius:50px}
 #order b{padding:4px;min-width:26px;font-size:13px}
 main{position:relative;display:flex;align-items:center;min-height:520px}
 #copy{pointer-events:none;z-index:1}
 #type{display:flex;align-items:center;gap:14px}
 #type:before{content:'';width:43px;height:1px;background:currentColor}
 h1,h2{font:400 min(10.4vw,17vh)/1.02 Anton;text-transform:uppercase;letter-spacing:-.025em;margin:.19em 0}
-p{color:#c1bcb2;line-height:1.6;font-weight:500}
+p{color:#44452e;line-height:1.6;font-weight:500}
 main p{max-width:min(35vw,410px);min-height:3.2em}
 .actions{margin-top:3vh;gap:32px;pointer-events:auto;width:fit-content}
 strong{font-size:34px}
 #add,section>button{padding:14px 26px;font-weight:800;gap:24px}
 #add span{font-size:22px;line-height:1}
-#add:hover{background:var(--cream)}
-#zoom{position:absolute;width:min(54vw,79vh);right:-2vw;cursor:zoom-in}
+#add:hover{background:var(--ink)}
+#zoom{position:absolute;width:min(52vw,75vh);right:-2vw;cursor:zoom-in}
 img{width:100%;transition:transform .65s}
 #zoom:hover img{transform:scale(1.03)}
-footer{border-top:1px solid #ffffff30;z-index:2}
-nav{overflow:auto;white-space:nowrap;gap:clamp(18px,2vw,36px);font-size:14px;color:#bfb8ad;scrollbar-width:thin;scrollbar-color:#695944 transparent}
+footer{border-top:1px solid #39251f40;z-index:2}
+nav{overflow:auto;white-space:nowrap;gap:clamp(18px,2vw,36px);font-size:14px;color:#47452e;scrollbar-width:thin;scrollbar-color:#695944 transparent}
 nav button{padding:12px 0;border-bottom:2px solid transparent}
 nav button[aria-current=true]{border-color:currentColor}
 #controls{gap:10px}
 #controls button,dialog header button,article button{justify-content:center;width:46px;height:46px;border:1px solid #ffffff50;border-radius:50%;font:24px Arial}
 #controls small{white-space:nowrap;margin-right:10px}
-dialog{background:#f5e8d0 url(leaf.svg) right bottom/70% auto no-repeat;color:var(--ink);border:none;width:min(720px,96vw);padding:0;max-height:92svh}
+dialog{background:#e5edc9 url(leaf.svg) right bottom/70% auto no-repeat;color:var(--ink);border:none;width:min(720px,96vw);padding:0;max-height:92svh}
 dialog::backdrop{background:#000b;backdrop-filter:blur(8px)}
 dialog header,section{padding:24px 5%}
 dialog header{background:#39251f;color:var(--cream)}
@@ -50,7 +50,7 @@ article div{flex:1}
 article button{border-color:#39251f66;width:36px;height:36px}
 section p{color:#604b40;margin:4px 0;font-size:14px}
 section>button{background:var(--ink);color:var(--cream);border-radius:50px;margin:24px auto 0}
-section>button:hover{color:var(--gold)}
+section>button:hover{color:var(--olive)}
 @media(max-width:760px){
 body{padding:0 6vw}
 #logo{font-size:22px}#logo svg{width:32px}#logo small{font-size:6px}
@@ -70,7 +70,7 @@ header{padding:22px 0}article{font-size:14px;gap:6px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}#zoom:hover img{transform:none}}
 body{grid-template-columns:minmax(0,1fr)}
-#zoom img{mask-image:linear-gradient(transparent,#000 8%,#000 88%,transparent)}
+
 @media(max-width:760px){
  main{min-height:auto}
  h1{font-size:17vw}
@@ -81,3 +81,28 @@ section nav{flex-wrap:wrap;gap:4px 18px}
 section nav button{padding:7px 0}
 footer nav{scrollbar-width:none}
 @media(max-width:760px){#controls{justify-content:center}#controls small{margin-right:12px}}
+
+#controls button{border-color:#39251f66}
+#controls button:hover{background:var(--olive);color:var(--cream)}
+#zoom{filter:drop-shadow(0 18px 14px #34200d40)}
+/* Recortes de presentación definidos en porcentajes del cuadro original. */
+img[src$="/burger.webp"]{clip-path:polygon(5% 41%,6% 36%,9% 29%,13% 24%,19% 19%,28% 14%,40% 10.5%,50% 9.5%,62% 11%,71% 14%,78% 18%,84% 24%,89% 32%,91.5% 39%,91% 42%,88% 44%,92% 49%,92% 53%,97% 56%,96% 59%,93% 60%,96% 63%,97% 69%,95% 71%,92% 71%,91% 78%,88% 84%,82% 87%,70% 89%,56% 90%,40% 90%,25% 89%,13% 86%,8% 83%,5% 75%,5% 71%,2% 69%,3% 65%,6% 60%,2% 59%,4% 54%,7% 52%,5% 49%,9% 44%)}
+img[src$="/0.webp"],img[src$="/1.webp"],img[src$="/2.webp"]{clip-path:ellipse(43.8% 43.5% at 49% 50%)}
+img[src$="/3.webp"]{clip-path:polygon(7% 65%,11% 53%,22% 44%,20% 37%,23% 34%,18% 27%,25% 21%,25% 18%,29% 10%,39% 11%,59% 15%,70% 21%,83% 32%,89% 45%,89% 59%,86% 65%,83% 82%,14% 94%,12% 85%,9% 84%)}
+img[src$="/4.webp"]{clip-path:polygon(5% 53%,9% 47%,24% 40%,24% 32%,29% 22%,39% 13%,48% 9%,59% 11%,67% 17%,73% 27%,74% 41%,91% 52%,92% 77%,45% 97%,8% 81%)}
+img[src$="/5.webp"],img[src$="/8.webp"]{clip-path:polygon(18% 14%,21% 10%,31% 7%,49% 6%,66% 7%,76% 10%,81% 14%,72% 85%,68% 89%,58% 92%,42% 92%,32% 89%,26% 85%)}
+img[src$="/6.webp"]{clip-path:polygon(21% 18%,27% 13%,40% 11%,59% 11%,67% 6%,66% 3%,71% 6%,74% 2%,75% 7%,80% 6%,78% 10%,81% 14%,73% 33%,67% 86%,62% 90%,46% 91%,33% 89%,28% 85%)}
+img[src$="/7.webp"]{clip-path:ellipse(44.5% 42% at 47% 47%)}
+
+@supports (clip-path:shape(from 0% 0%, line to 100% 100%, close)){
+img[src$="/burger.webp"]{clip-path:shape(from 7% 42.5%,
+ curve to 5.5% 38.5% via 5% 41%, curve to 7.5% 32.5% via 6% 36%, curve to 11% 26.5% via 9% 29%, curve to 16% 21.5% via 13% 24%, curve to 23.5% 16.5% via 19% 19%, curve to 34% 12.25% via 28% 14%, curve to 45% 10% via 40% 10.5%, curve to 56% 10.25% via 50% 9.5%, curve to 66.5% 12.5% via 62% 11%, curve to 74.5% 16% via 71% 14%, curve to 81% 21% via 78% 18%, curve to 86.5% 28% via 84% 24%, curve to 90.25% 35.5% via 89% 32%, curve to 91.25% 40.5% via 91.5% 39%, curve to 89.5% 43% via 91% 42%, curve to 90% 46.5% via 88% 44%, curve to 92% 51% via 92% 49%, curve to 94.5% 54.5% via 92% 53%, curve to 96.5% 57.5% via 97% 56%, curve to 94.5% 59.5% via 96% 59%, curve to 94.5% 61.5% via 93% 60%, curve to 96.5% 66% via 96% 63%, curve to 96% 70% via 97% 69%, curve to 93.5% 71% via 95% 71%, curve to 91.5% 74.5% via 92% 71%, curve to 89.5% 81% via 91% 78%, curve to 85% 85.5% via 88% 84%, curve to 76% 88% via 82% 87%, curve to 63% 89.5% via 70% 89%, curve to 48% 90% via 56% 90%, curve to 32.5% 89.5% via 40% 90%, curve to 19% 87.5% via 25% 89%, curve to 10.5% 84.5% via 13% 86%, curve to 6.5% 79% via 8% 83%, curve to 5% 73% via 5% 75%, curve to 3.5% 70% via 5% 71%, curve to 2.5% 67% via 2% 69%, curve to 4.5% 62.5% via 3% 65%, curve to 4% 59.5% via 6% 60%, curve to 3% 56.5% via 2% 59%, curve to 5.5% 53% via 4% 54%, curve to 6% 50.5% via 7% 52%, curve to 7% 46.5% via 5% 49%, curve to 7% 42.5% via 9% 44%, close)}
+img[src$="/3.webp"]{clip-path:shape(from 8% 74.5%,
+ curve to 9% 59% via 7% 65%, curve to 16.5% 48.5% via 11% 53%, curve to 21% 40.5% via 22% 44%, curve to 21.5% 35.5% via 20% 37%, curve to 20.5% 30.5% via 23% 34%, curve to 21.5% 24% via 18% 27%, curve to 25% 19.5% via 25% 21%, curve to 27% 14% via 25% 18%, curve to 34% 10.5% via 29% 10%, curve to 49% 13% via 39% 11%, curve to 64.5% 18% via 59% 15%, curve to 76.5% 26.5% via 70% 21%, curve to 86% 38.5% via 83% 32%, curve to 89% 52% via 89% 45%, curve to 87.5% 62% via 89% 59%, curve to 84.5% 73.5% via 86% 65%, curve to 48.5% 88% via 83% 82%, curve to 13% 89.5% via 14% 94%, curve to 10.5% 84.5% via 12% 85%, curve to 8% 74.5% via 9% 84%, close)}
+img[src$="/4.webp"]{clip-path:shape(from 6.5% 67%,
+ curve to 7% 50% via 5% 53%, curve to 16.5% 43.5% via 9% 47%, curve to 24% 36% via 24% 40%, curve to 26.5% 27% via 24% 32%, curve to 34% 17.5% via 29% 22%, curve to 43.5% 11% via 39% 13%, curve to 53.5% 10% via 48% 9%, curve to 63% 14% via 59% 11%, curve to 70% 22% via 67% 17%, curve to 73.5% 34% via 73% 27%, curve to 82.5% 46.5% via 74% 41%, curve to 91.5% 64.5% via 91% 52%, curve to 68.5% 87% via 92% 77%, curve to 26.5% 89% via 45% 97%, curve to 6.5% 67% via 8% 81%, close)}
+img[src$="/5.webp"],img[src$="/8.webp"]{clip-path:shape(from 22% 49.5%,
+ curve to 19.5% 12% via 18% 14%, curve to 26% 8.5% via 21% 10%, curve to 40% 6.5% via 31% 7%, curve to 57.5% 6.5% via 49% 6%, curve to 71% 8.5% via 66% 7%, curve to 78.5% 12% via 76% 10%, curve to 76.5% 49.5% via 81% 14%, curve to 70% 87% via 72% 85%, curve to 63% 90.5% via 68% 89%, curve to 50% 92% via 58% 92%, curve to 37% 90.5% via 42% 92%, curve to 29% 87% via 32% 89%, curve to 22% 49.5% via 26% 85%, close)}
+img[src$="/6.webp"]{clip-path:shape(from 24.5% 51.5%,
+ curve to 24% 15.5% via 21% 18%, curve to 33.5% 12% via 27% 13%, curve to 49.5% 11% via 40% 11%, curve to 63% 8.5% via 59% 11%, curve to 66.5% 4.5% via 67% 6%, curve to 68.5% 4.5% via 66% 3%, curve to 72.5% 4% via 71% 6%, curve to 74.5% 4.5% via 74% 2%, curve to 77.5% 6.5% via 75% 7%, curve to 79% 8% via 80% 6%, curve to 79.5% 12% via 78% 10%, curve to 77% 23.5% via 81% 14%, curve to 70% 59.5% via 73% 33%, curve to 64.5% 88% via 67% 86%, curve to 54% 90.5% via 62% 90%, curve to 39.5% 90% via 46% 91%, curve to 30.5% 87% via 33% 89%, curve to 24.5% 51.5% via 28% 85%, close)}
+}
