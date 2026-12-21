@@ -14,9 +14,11 @@
 </header>
 <main aria-live="polite">
 <div id="copy"><small id="type"></small><h1></h1><p></p><div class="actions"><strong></strong><button id="add">Agregar <span>＋</span></button></div></div>
-<button id="zoom" aria-label="Ampliar fotografía"><img alt=""></button>
+
+<button class="arrow" id="prev" aria-label="Anterior"></button>
+<button id="photo" aria-label="Ver siguiente plato"><img alt="" draggable="false"></button>
+<button class="arrow" id="next" aria-label="Siguiente"></button>
 </main>
-<footer><nav aria-label="Categorías"></nav><div id="controls"><small></small><button aria-label="Anterior">←</button><button aria-label="Siguiente">→</button></div></footer>
+<footer><nav aria-label="Categorías"></nav><div id="controls"><small></small><button id="zoom" aria-label="Ampliar fotografía"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7M6 10h8M10 6v8"/></svg></button></div></footer>
 <dialog><header><h2></h2><button aria-label="Cerrar">×</button></header><section></section></dialog>
 </body></html>
-

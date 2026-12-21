@@ -35,7 +35,11 @@ function show(i){
  $('main img').alt=name+' · Imagen ilustrativa'
  $('#controls small').textContent=pad(index+1)+' / '+pad(slides.length)
  for(const [j,el] of [...nav.children].entries())el.setAttribute('aria-current',j===g)
- nav.children[g].scrollIntoView({block:'nearest',inline:'nearest'})
+ // Desplazar solo las categorías, sin mover la página al cambiar de plato.
+ const active=nav.children[g].getBoundingClientRect()
+ const strip=nav.getBoundingClientRect()
+ if(active.left<strip.left)nav.scrollLeft+=active.left-strip.left
+ else if(active.right>strip.right)nav.scrollLeft+=active.right-strip.right
  $('#add').onclick=()=>{change(g+'-'+id,1); openCart()}
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   $('#copy').animate([{opacity:0,transform:'translateY(18px)'},{}],350)
@@ -99,8 +103,13 @@ $('#zoom').onclick=()=>{
 }
 $('dialog header button').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal)modal.close()}
-$('#controls button').onclick=()=>show(index-1)
-$('#controls button:last-child').onclick=()=>show(index+1)
+$('#prev').onclick=()=>show(index-1)
+$('#next').onclick=()=>show(index+1)
+const stage=$('main')
+stage.onclick=e=>{
+ if(e.target.closest('.arrow,.actions') || modal.open) return
+ show(index+1)
+}
 document.onkeydown=e=>{
  if(!modal.open&&['ArrowRight','ArrowLeft'].includes(e.key))show(index+(e.key==='ArrowRight'?1:-1))
 }
@@ -110,11 +119,19 @@ $('main').onwheel=e=>{
   show(index+Math.sign(e.deltaY))
  }
 }
-$('main').ontouchstart=e=>start=e.touches[0]
-$('main').ontouchend=e=>{
- const end=e.changedTouches[0],x=start.clientX-end.clientX,y=start.clientY-end.clientY
- if(Math.max(Math.abs(x),Math.abs(y))>55)show(index+Math.sign(Math.abs(x)>Math.abs(y)?x:y))
+// Un gesto horizontal cambia de plato una sola vez. El desplazamiento vertical es nativo.
+stage.ontouchstart=e=>{
+ start=e.touches.length===1 && !e.target.closest('.arrow,.actions') ? e.touches[0] : null
 }
+stage.ontouchcancel=()=>{start=null}
+stage.addEventListener('touchend',e=>{
+ if(!start)return
+ const end=e.changedTouches[0],dx=start.clientX-end.clientX,dy=start.clientY-end.clientY
+ start=null
+ if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)){
+  e.preventDefault()
+  show(index+Math.sign(dx))
+ }
+},{passive:false})
 refresh()
 show(0)
-
