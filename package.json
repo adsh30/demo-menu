@@ -1,1 +1,1 @@
-{"name":"masvida-menu","private":true,"type":"module","version":"1.0.2","scripts":{"test":"node --test"}}
+{"name":"masvida-menu","private":true,"type":"module","version":"1.0.3","scripts":{"test":"node --test"}}
