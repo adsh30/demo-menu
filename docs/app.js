@@ -27,6 +27,17 @@ const photoButton=$('#photo')
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const photoPath=file=>'./assets/'+file+'.webp'
 
+function rippleMenu(duration){
+ document.querySelectorAll('#open .waves path').forEach((wave,i)=>{
+  for(const animation of wave.getAnimations())animation.cancel()
+  wave.animate([
+   {opacity:0,transform:'translateY(0) scaleX(.55)'},
+   {opacity:i ? .24 : .42,transform:'translateY(2px) scaleX(.9)',offset:.42},
+   {opacity:0,transform:'translateY(7px) scaleX(1.06)'}
+  ],{duration:duration*.8,delay:i*duration*.2,easing:'ease-out'})
+ })
+}
+
 function switchPhoto(file,name,direction){
  const current=photoButton.firstElementChild
  const previous=photoButton.lastElementChild
@@ -47,6 +58,7 @@ function switchPhoto(file,name,direction){
  current.setAttribute('aria-hidden','true')
  photoButton.append(current)
  const travel={duration:640,easing:'cubic-bezier(.42,0,.18,1)'}
+ rippleMenu(travel.duration)
  const distance=photoButton.clientWidth*1.2
  const side=sign=>({transform:'translateX('+sign*distance+'px)'})
  const center={transform:getComputedStyle(incoming).transform}
