@@ -27,16 +27,26 @@ const photoButton=$('#photo')
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 const photoPath=file=>'./assets/'+file+'.webp'
 
-function rippleMenu(duration){
- document.querySelectorAll('#open .waves path').forEach((wave,i)=>{
+const waves=[...document.querySelectorAll('#open .waves path')]
+function rippleMenu(duration=0){
+ waves.forEach((wave,i)=>{
   for(const animation of wave.getAnimations())animation.cancel()
-  wave.animate([
+  if(reducedMotion.matches)return
+  const frames=peak=>[
    {opacity:0,transform:'translateY(0) scaleX(.55)'},
-   {opacity:i ? .24 : .42,transform:'translateY(2px) scaleX(.9)',offset:.42},
+   {opacity:peak,transform:'translateY(2px) scaleX(.9)',offset:.42},
    {opacity:0,transform:'translateY(7px) scaleX(1.06)'}
-  ],{duration:duration*.8,delay:i*duration*.2,easing:'ease-out'})
+  ]
+  if(duration){
+   wave.animate(frames(i ? .24 : .42),{duration:duration*.8,delay:i*duration*.2,easing:'ease-out'})
+  }
+  wave.animate(frames(i ? .16 : .26),{
+   duration:3000,delay:duration+i*1100,iterations:Infinity,easing:'ease-in-out'
+  })
  })
 }
+reducedMotion.addEventListener('change',()=>rippleMenu())
+rippleMenu()
 
 function switchPhoto(file,name,direction){
  const current=photoButton.firstElementChild
