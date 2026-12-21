@@ -23,6 +23,14 @@ small{text-transform:uppercase;letter-spacing:.21em;font:800 11px Manrope;letter
 #order b,#add{background:var(--olive);color:var(--cream);border-radius:50px}
 #order b{padding:4px;min-width:26px;font-size:13px}
 main{position:relative;display:flex;align-items:center;min-height:520px;padding:22px 1vw;cursor:pointer;touch-action:pan-y pinch-zoom}
+/* Evitar destellos y selección accidental al tocar o deslizar el carrusel. */
+main,main *{
+ -webkit-tap-highlight-color:transparent;
+ -webkit-user-select:none;
+ user-select:none;
+}
+main button:focus:not(:focus-visible){outline:none}
+main button:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
 #copy{pointer-events:none;z-index:1}
 #type{display:flex;align-items:center;gap:14px}
 #type:before{content:'';width:43px;height:1px;background:currentColor}
