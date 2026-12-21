@@ -23,7 +23,40 @@ function change(key,n){
  if(cart[key]<=0)delete cart[key]
  refresh()
 }
+const photoButton=$('#photo')
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
+const photoPath=file=>'./assets/'+file+'.webp'
+
+function switchPhoto(file,name,direction){
+ const current=photoButton.firstElementChild
+ const previous=photoButton.lastElementChild
+ const reverse=previous!==current && previous.getAttribute('src')===photoPath(file)
+ // Si se invierte el gesto, continuar desde la posición visible de cada foto.
+ const fromCurrent=getComputedStyle(current).transform
+ const fromPrevious=reverse && getComputedStyle(previous).transform
+ for(const image of photoButton.children){
+  for(const animation of image.getAnimations())animation.cancel()
+ }
+ const incoming=current.cloneNode()
+ incoming.src=photoPath(file)
+ incoming.alt=name+' · Imagen ilustrativa'
+ // Solo la imagen vigente participa en el zoom y en el próximo cambio.
+ photoButton.replaceChildren(incoming)
+ if(!direction || reducedMotion.matches)return
+ current.classList.add('outgoing')
+ current.setAttribute('aria-hidden','true')
+ photoButton.append(current)
+ const travel={duration:640,easing:'cubic-bezier(.42,0,.18,1)'}
+ const distance=photoButton.clientWidth*1.2
+ const side=sign=>({transform:'translateX('+sign*distance+'px)'})
+ const center={transform:getComputedStyle(incoming).transform}
+ const exit=current.animate([{transform:fromCurrent},side(-direction)],{...travel,fill:'forwards'})
+ exit.onfinish=()=>current.remove()
+ incoming.animate([reverse?{transform:fromPrevious}:side(direction),center],travel)
+}
+
 function show(i){
+ const direction=Math.sign(i-index)
  index=(i+slides.length)%slides.length
  const [g,id,photo,a,b]=slides[index]
  const [title,items]=menu[g], [name,price,detail]=items[id]
@@ -31,8 +64,7 @@ function show(i){
  $('h1').innerHTML=a+'<br>'+b
  $('main p').textContent=detail||name
  $('strong').textContent=money(price)
- $('main img').src='./assets/'+photo+'.webp'
- $('main img').alt=name+' · Imagen ilustrativa'
+ switchPhoto(photo,name,direction)
  $('#controls small').textContent=pad(index+1)+' / '+pad(slides.length)
  for(const [j,el] of [...nav.children].entries())el.setAttribute('aria-current',j===g)
  // Desplazar solo las categorías, sin mover la página al cambiar de plato.
@@ -41,9 +73,8 @@ function show(i){
  if(active.left<strip.left)nav.scrollLeft+=active.left-strip.left
  else if(active.right>strip.right)nav.scrollLeft+=active.right-strip.right
  $('#add').onclick=()=>{change(g+'-'+id,1); openCart()}
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(!reducedMotion.matches){
   $('#copy').animate([{opacity:0,transform:'translateY(18px)'},{}],350)
-  $('main img').animate([{opacity:0,transform:'scale(.92) rotate(-4deg)'},{}],500)
  }
 }
 function panel(title){
@@ -135,3 +166,9 @@ stage.addEventListener('touchend',e=>{
 },{passive:false})
 refresh()
 show(0)
+// Precargar los destacados para que la siguiente foto esté lista al deslizar.
+for(const [, ,file] of slides.slice(1)){
+ const preview=new Image()
+ preview.fetchPriority='low'
+ preview.src=photoPath(file)
+}
