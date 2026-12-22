@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {summary,priceFormatter,cartKey,readCart} from './docs/shared/1.0.0/core.js'
+import {summary,priceFormatter,cartKey,readCart} from './docs/shared/1.1.0/core.js'
 import {slides,menu} from './docs/products/mas-vida/menu.js'
 import config from './docs/products/mas-vida/config.js'
 import {validate,pages} from './scripts/build.js'
@@ -54,4 +54,27 @@ test('Rechaza fotos ausentes, precios inválidos o destacados inexistentes',()=>
  assert.throws(()=>validate(config,menu,[[0,0,'ausente','A','B']]),/foto/)
  assert.throws(()=>validate(config,menu,[[0,100,'0','A','B']]),/Destacado/)
  assert.throws(()=>validate(config,[['A',[['B',-1]]]],slides),/Precio/)
+})
+
+import panas from './docs/products/panas-pizza/config.js'
+import {menu as carta,slides as destacados} from './docs/products/panas-pizza/menu.js'
+
+test('Panas mantiene su portada, su enlace y su carrito independientes',async()=>{
+ const [root,second]=await pages(products)
+ assert.doesNotMatch(root.html,/id="cover"/)
+ assert.match(second.html,/panas-pizza\/assets\/portada.jpg/)
+ assert.equal(second.path,'docs/panas-pizza/index.html')
+ assert.notEqual(cartKey(config),cartKey(panas))
+ assert.equal(destacados.length,8)
+ assert.equal(panas.intervalMs,10000)
+})
+
+test('Panas calcula por presentación y excluye los bordes sin tarifa confirmada',()=>{
+ const [pizza,pasta,pasticho]=carta.map(c=>c[1])
+ assert.equal(new Set(pizza.map(r=>r[3].name)).size,19)
+ assert.equal(pizza.length,72)
+ assert.equal(new Set(pasta.map(r=>r[3].name)).size,10)
+ assert.equal(pasta.length,30)
+ assert.deepEqual(pasticho.map(r=>r[3].label),['300 g','500 g','800 g'])
+ assert.deepEqual(summary(carta,{'0-12':1,'1-2':1,'2-1':2,'7-1':1}),{count:4,total:42.5})
 })

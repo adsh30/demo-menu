@@ -30,6 +30,10 @@ export function validate(config,menu,slides){
     }
   }
   for(const category of Object.keys(config.notes??{}))assert.ok(categories.has(category),category)
+  for(const category of Object.keys(config.banners??{}))assert.ok(categories.has(category),category)
+  for(const file of [config.cover,...Object.values(config.banners??{})].filter(Boolean)){
+    assert.ok(/^[a-z0-9-]+\.(jpg|webp)$/.test(file)&&existsSync(new URL(file,config.assets)),'Falta ilustración '+file)
+  }
   for(const [group,item,file,a,b] of slides){
     assert.ok(Number.isInteger(group)&&Number.isInteger(item)&&Number.isFinite(menu[group]?.[1][item]?.[1])&&a&&b,'Destacado inválido')
     assert.ok(validSlug(file)&&existsSync(new URL(file+'.webp',config.assets)),'Falta foto de '+file)
@@ -41,6 +45,7 @@ export function render(template,config,logo,{folder,route}){
   const values={
     engine:prefix+'/shared/'+config.engine,
     product:prefix+'/products/'+folder,
+    cover:config.cover?`<button id="cover"><img src="${prefix}/products/${folder}/assets/${config.cover}" alt="${escapeHTML(config.name)}"><span>Ver menú →</span></button>`:'',
     name:escapeHTML(config.name),subtitle:escapeHTML(config.subtitle),
     background:config.background,version:config.version,logo,
     link:config.instagram?'href="'+escapeHTML(config.instagram)+'" aria-label="Instagram de '+escapeHTML(config.name)+'"':''
