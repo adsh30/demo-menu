@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {summary,priceFormatter,cartKey,readCart} from './docs/shared/1.1.0/core.js'
+import {summary,priceFormatter,cartKey,readCart} from './docs/shared/1.2.0/core.js'
 import {slides,menu} from './docs/products/mas-vida/menu.js'
 import config from './docs/products/mas-vida/config.js'
 import {validate,pages} from './scripts/build.js'
@@ -81,4 +81,11 @@ test('Panas calcula por presentación y excluye los bordes sin tarifa confirmada
  assert.equal(pasta.length,30)
  assert.deepEqual(pasticho.map(r=>r[3].label),['300 g','500 g','800 g'])
  assert.deepEqual(summary(carta,{'0-12':1,'1-2':1,'2-1':2,'7-1':1}),{count:4,total:42.5})
+})
+
+test('El giro es exclusivo de Panas y mantiene el intervalo de la línea',()=>{
+ assert.equal(panas.transition,'orbit')
+ assert.equal(config.transition,undefined)
+ assert.equal(panas.intervalMs,config.intervalMs)
+ assert.equal(panas.engine,config.engine)
 })

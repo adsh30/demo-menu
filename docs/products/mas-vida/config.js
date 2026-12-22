@@ -3,7 +3,7 @@ const milk='Leche completa, de almendras o deslactosada.'
 export default {
   id:'masvida',
   cartVersion:1,
-  engine:'1.1.0',
+  engine:'1.2.0',
   version:'1.2.1',
   name:'Más Vida',
   subtitle:'Restaurante',
