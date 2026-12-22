@@ -60,10 +60,12 @@ import panas from './docs/products/panas-pizza/config.js'
 import {menu as carta,slides as destacados} from './docs/products/panas-pizza/menu.js'
 
 test('Panas mantiene su portada, su enlace y su carrito independientes',async()=>{
- const [root,second]=await pages(products)
+ const [root,second,legacy]=await pages(products)
  assert.doesNotMatch(root.html,/id="cover"/)
  assert.match(second.html,/panas-pizza\/assets\/portada.jpg/)
- assert.equal(second.path,'docs/panas-pizza/index.html')
+ assert.equal(second.path,'docs/demo-panaspizza/index.html')
+ assert.equal(legacy.path,'docs/panas-pizza/index.html')
+ assert.ok(legacy.html.includes("location.replace('../demo-panaspizza/'+location.search+location.hash)"))
  assert.notEqual(cartKey(config),cartKey(panas))
  assert.equal(destacados.length,8)
  assert.equal(panas.intervalMs,10000)
