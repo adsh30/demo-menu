@@ -4,7 +4,7 @@
  --brand-font:Georgia,serif;
  --accent:#415827;
  --contrast:#f7eedb;
- --pattern:url(leaf.svg);
+
  --wave-shadow:#41582755;
  --description:#44452e;
  --divider:#39251f40;
@@ -40,3 +40,4 @@ img:is([src$="/6.webp"],[src$="/3.webp"]){
  -webkit-mask:var(--cutout) center/100% 100% no-repeat;
  mask:var(--cutout) center/100% 100% no-repeat;
 }
+dialog{background-image:url(leaf.svg)}

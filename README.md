@@ -6,7 +6,7 @@ Más Vida conserva [su enlace público](https://adsh30.github.io/demo-menu/). La
 
 | Activo | Fuente canónica | Consumidor |
 | --- | --- | --- |
-| Motor 1.0.0 | docs/shared/1.0.0/ y scripts/templates/1.0.0.html | Más Vida |
+| Motor 1.1.0 | docs/shared/1.1.0/ y scripts/templates/1.1.0.html | Más Vida y Panas |
 | Carta, identidad y recursos | docs/products/mas-vida/ | Entrada raíz |
 | Registro de rutas | scripts/products.js | scripts/build.js |
 
@@ -23,6 +23,14 @@ La versión del producto es independiente de la del motor. El motor incluye nave
 
 ## Límites y publicación
 
-La carta es pública y la selección se conserva en localStorage. Cada id separa los carritos en el mismo origen, sin aislamiento de seguridad entre páginas. No almacenar información sensible. No hay usuarios, cobros, envío a cocina ni Supabase. El precio de la soda sigue pendiente. Las fotografías son ilustrativas y el símbolo vegetal es provisional.
+La carta es pública y la selección se conserva en localStorage. Cada id separa los carritos en el mismo origen, sin aislamiento de seguridad entre páginas. No almacenar información sensible. No hay usuarios, cobros, envío a cocina ni Supabase. En Más Vida, el precio de la soda sigue pendiente. Las fotografías son ilustrativas y el símbolo vegetal es provisional.
 
 Git Flow utiliza feature/* desde develop, integración y pruebas en develop y release/* hacia main con etiqueta y reintegración. Los hotfix/* nacen de main. GitHub Pages sirve main desde /docs. Verificar las rutas después de cada publicación. El plan local por fases se mantiene fuera de Git.
+
+## Panas Delivery Pizza
+
+[Menú de Panas](https://adsh30.github.io/demo-menu/panas-pizza/) · [Carta de referencia](https://drive.google.com/file/d/1A3MtfZWEtCgyFJwOiCNGJvl5O1FM7OGx/view)
+
+La configuración, carta y tema están en docs/products/panas-pizza/. La portada opcional (cover), los encabezados (banners), el logo y los personajes proceden del PDF. Los ocho platos del carrusel son imágenes generadas e ilustrativas. El temporizador comienza al entrar. Las mascotas son decorativas y respetan la preferencia de movimiento reducido.
+
+El cuarto campo opcional de cada fila, {name,label}, agrupa presentaciones por nombre dentro de la categoría. Cada presentación conserva un precio y una posición propios. La carta muestra dos importes por borde sin asignación a tamaños. Se muestran para consulta y quedan fuera del pedido.

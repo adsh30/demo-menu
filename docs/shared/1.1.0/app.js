@@ -50,12 +50,22 @@ export function mountMenu(config,menu,slides){
   rippleMenu()
 
   const autoplay=$('#autoplay')
+  const cover=$('#cover')
+  if(cover){
+   const content=[...document.querySelectorAll('body>header,main,footer')]
+   content.forEach(el=>el.inert=true)
+   cover.onclick=()=>{
+    cover.remove()
+    content.forEach(el=>el.inert=false)
+    scheduleSlide()
+   }
+  }
   const intervalMs=config.intervalMs
   let paused=!config.autoplay || reducedMotion.matches
   let timer
   function scheduleSlide(){
    clearTimeout(timer)
-   if(paused || modal.open || document.hidden)return
+   if(paused || modal.open || document.hidden || cover?.isConnected)return
    timer=setTimeout(()=>show(index+1),intervalMs)
   }
   function setPaused(value){
@@ -108,12 +118,12 @@ export function mountMenu(config,menu,slides){
    const direction=Math.sign(i-index)
    index=(i+slides.length)%slides.length
    const [g,id,photo,a,b]=slides[index]
-   const [title,items]=menu[g], [name,price,detail]=items[id]
+   const [title,items]=menu[g], [name,price,detail,variant]=items[id]
    $('#type').textContent=title
    $('h1').replaceChildren(a,document.createElement('br'),b)
    $('main p').textContent=detail||name
-   $('strong').textContent=money(price)
-   switchPhoto(photo,name,direction)
+   $('strong').textContent=variant?startingPrice(items,variant):money(price)
+   switchPhoto(photo,variant?.name??name,direction)
    $('#controls small').textContent=pad(index+1)+' / '+pad(slides.length)
    for(const [j,el] of [...nav.children].entries())el.setAttribute('aria-current',j===g)
    // Desplazar solo las categorías, sin mover la página al cambiar de plato.
@@ -121,7 +131,8 @@ export function mountMenu(config,menu,slides){
    const strip=nav.getBoundingClientRect()
    if(active.left<strip.left)nav.scrollLeft+=active.left-strip.left
    else if(active.right>strip.right)nav.scrollLeft+=active.right-strip.right
-   $('#add').onclick=()=>{change(g+'-'+id,1); openCart()}
+   document.querySelector('#add').setAttribute('aria-haspopup','dialog')
+   $('#add').onclick=variant?()=>choose(g,variant):()=>{change(g+'-'+id,1); openCart()}
    if(!reducedMotion.matches){
     $('#copy').animate([{opacity:0,transform:'translateY(18px)'},{}],350)
    }
@@ -134,14 +145,15 @@ export function mountMenu(config,menu,slides){
    section.scrollTop=0
   }
   function row(g,id,inCart=false){
-   const [name,price,detail]=menu[g][1][id], key=g+'-'+id
+   const [name,price,detail,variant]=menu[g][1][id], key=g+'-'+id
    const el=document.createElement('article')
    const item=document.createElement('div')
    const description=document.createElement('p')
    const amount=document.createElement('b')
    description.textContent=detail||''
    amount.textContent=money(price)
-   item.append(name,description)
+   if(variant && !inCart)item.append(variant.label)
+   else item.append(name,description)
    el.append(item,amount)
    function update(n){
     change(key,n)
@@ -157,8 +169,30 @@ export function mountMenu(config,menu,slides){
    }
    return el
   }
+  function startingPrice(items,variant){
+   const prices=items.filter(r=>r[3]?.name===variant.name).map(r=>r[1])
+   return 'Desde '+money(Math.min(...prices))
+  }
+  function choose(group,variant){
+   panel(variant.name)
+   const [category,items]=menu[group]
+   section.append(button('‹ '+category,()=>list(group)))
+   if(config.notes?.[category])section.append(config.notes[category])
+   items.forEach((item,id)=>{
+    if(item[3]?.name===variant.name)section.append(row(group,id))
+   })
+   section.append(button('Mi pedido · '+money(summary(menu,cart).total),openCart))
+  }
   function list(group){
    panel(menu[group][0])
+   const [category,items]=menu[group]
+   const banner=config.banners?.[category]
+   if(banner){
+    const img=new Image()
+    img.src=new URL(banner,config.assets)
+    img.alt=category
+    $('h2').replaceChildren(img)
+   }
    const tabs=document.createElement('nav')
    menu.forEach(([title],i)=>{
     const tab=button(title,()=>list(i))
@@ -169,7 +203,19 @@ export function mountMenu(config,menu,slides){
    tabs.children[group].scrollIntoView({inline:'nearest',block:'nearest'})
    const note=config.notes?.[menu[group][0]]
    if(note)section.append(note)
-   menu[group][1].forEach((_,id)=>section.append(row(group,id)))
+   const seen=new Set()
+   items.forEach(([, ,detail,variant],id)=>{
+    if(!variant)return section.append(row(group,id))
+    if(seen.has(variant.name))return
+    seen.add(variant.name)
+    const entry=document.createElement('article')
+    const item=document.createElement('div')
+    const description=document.createElement('p')
+    description.textContent=detail||''
+    item.append(variant.name,description)
+    entry.append(item,startingPrice(items,variant),button('›',()=>choose(group,variant),'Elegir '+variant.name))
+    section.append(entry)
+   })
    section.append(button('Mi pedido · '+money(summary(menu,cart).total),openCart))
   }
   function openCart(){
@@ -206,7 +252,7 @@ export function mountMenu(config,menu,slides){
    show(index+1)
   }
   document.onkeydown=e=>{
-   if(!modal.open&&['ArrowRight','ArrowLeft'].includes(e.key))show(index+(e.key==='ArrowRight'?1:-1))
+   if(!cover?.isConnected&&!modal.open&&['ArrowRight','ArrowLeft'].includes(e.key))show(index+(e.key==='ArrowRight'?1:-1))
   }
   $('main').onwheel=e=>{
    if(!modal.open&&!e.ctrlKey&&Math.abs(e.deltaY)>16&&Date.now()-lastScroll>650){
