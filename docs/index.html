@@ -1,14 +1,21 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" style="--background:#d8e8ae">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d8e8ae">
 <title>Más Vida · Menú</title>
-<link rel="stylesheet" href="./menu.css?v=1.1.0">
-<script type="module" src="./app.js?v=1.1.0"></script>
+<link rel="stylesheet" href="./shared/1.1.0/menu.css">
+<link rel="stylesheet" href="./products/mas-vida/theme.css?v=1.2.1">
+<script type="module">
+ import {mountMenu} from './shared/1.1.0/app.js'
+ import {menu,slides} from './products/mas-vida/menu.js?v=1.2.1'
+ import config from './products/mas-vida/config.js?v=1.2.1'
+ mountMenu(config,menu,slides)
+</script>
 <body>
+
 <header>
-<a id="logo" aria-label="Instagram de Más Vida"><svg viewBox="0 0 50 50"><path d="M25 48V23Q10 10 25 1Q40 10 25 23M25 38Q2 38 2 16Q25 16 25 38Q48 38 48 16Q25 16 25 38L7 21M25 38L43 21M25 23V6"/></svg><span>Más Vida<small>Restaurante</small></span></a>
+<a id="logo" href="https://www.instagram.com/masvidarestaurante/" aria-label="Instagram de Más Vida"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50"><path d="M25 48V23Q10 10 25 1Q40 10 25 23M25 38Q2 38 2 16Q25 16 25 38Q48 38 48 16Q25 16 25 38L7 21M25 38L43 21M25 23V6"/></svg><span>Más Vida<small>Restaurante</small></span></a>
 <button id="open"><svg viewBox="0 0 24 24"><path d="M1 6h22M1 12h22M1 18h15"/></svg><span>Ver menú<svg class="waves" aria-hidden="true" viewBox="0 0 72 12"><path d="M2 3 Q10 0 19 3 T36 3 T53 3 T70 3"/><path d="M2 3 Q10 0 19 3 T36 3 T53 3 T70 3"/></svg></span></button>
 <button id="order"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3L4 7ZM8 10V5a4 4 0 0 1 8 0v5"/></svg><span>Mi pedido</span><b>0</b></button>
 </header>
