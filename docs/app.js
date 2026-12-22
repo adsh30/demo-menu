@@ -48,6 +48,31 @@ function rippleMenu(duration=0){
 reducedMotion.addEventListener('change',()=>rippleMenu())
 rippleMenu()
 
+const autoplay=$('#autoplay')
+const intervalMs=10_000
+let paused=reducedMotion.matches
+let timer
+function scheduleSlide(){
+ clearTimeout(timer)
+ if(paused || modal.open || document.hidden)return
+ timer=setTimeout(()=>show(index+1),intervalMs)
+}
+function setPaused(value){
+ paused=value
+ autoplay.setAttribute('aria-label',paused?'Reanudar carrusel':'Pausar carrusel')
+ autoplay.querySelector('path').setAttribute('d',paused?'M4 2L14 8L4 14Z':'M3 2h4v12H3zM9 2h4v12H9z')
+ $('main').setAttribute('aria-live',paused?'polite':'off')
+ scheduleSlide()
+}
+autoplay.onclick=()=>setPaused(!paused)
+document.addEventListener('visibilitychange',scheduleSlide)
+modal.addEventListener('close',scheduleSlide)
+reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)setPaused(true)})
+// Evitar que cambie el producto entre pulsar y soltar Agregar.
+$('main').addEventListener('pointerdown',()=>clearTimeout(timer))
+for(const event of ['pointerup','pointercancel'])document.addEventListener(event,scheduleSlide)
+setPaused(paused)
+
 function switchPhoto(file,name,direction){
  const current=photoButton.firstElementChild
  const previous=photoButton.lastElementChild
@@ -67,10 +92,10 @@ function switchPhoto(file,name,direction){
  current.classList.add('outgoing')
  current.setAttribute('aria-hidden','true')
  photoButton.append(current)
- const travel={duration:640,easing:'cubic-bezier(.42,0,.18,1)'}
+ const travel={duration:820,easing:'cubic-bezier(.42,0,.18,1)'}
  rippleMenu(travel.duration)
  const distance=photoButton.clientWidth*1.2
- const side=sign=>({transform:'translateX('+sign*distance+'px)'})
+ const side=sign=>({transform:'translateX('+sign*distance+'px) scale(.88) rotate('+sign*5+'deg)',opacity:0})
  const center={transform:getComputedStyle(incoming).transform}
  const exit=current.animate([{transform:fromCurrent},side(-direction)],{...travel,fill:'forwards'})
  exit.onfinish=()=>current.remove()
@@ -78,6 +103,7 @@ function switchPhoto(file,name,direction){
 }
 
 function show(i){
+ scheduleSlide()
  const direction=Math.sign(i-index)
  index=(i+slides.length)%slides.length
  const [g,id,photo,a,b]=slides[index]
@@ -100,6 +126,7 @@ function show(i){
  }
 }
 function panel(title){
+ clearTimeout(timer)
  $('h2').textContent=title
  section.replaceChildren()
  if(!modal.open) modal.showModal()
