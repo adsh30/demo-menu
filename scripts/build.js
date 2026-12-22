@@ -1,0 +1,92 @@
+import {readFileSync,existsSync,mkdirSync,writeFileSync} from 'node:fs'
+import {pathToFileURL} from 'node:url'
+import {resolve} from 'node:path'
+import assert from 'node:assert/strict'
+import products from './products.js'
+
+const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/
+const validSlug=value=>typeof value==='string' && slug.test(value)
+const version=/^\d+\.\d+\.\d+$/
+const read=path=>readFileSync(path,'utf8').replaceAll('\r\n','\n')
+const escapeHTML=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+
+export function validate(config,menu,slides){
+  assert.ok(validSlug(config.id) && Number.isInteger(config.cartVersion) && config.cartVersion>0,'Carrito inválido')
+  assert.ok(version.test(config.engine)&&version.test(config.version),'Versión inválida')
+  for(const field of ['name','subtitle','symbol','orderMessage','locale']){
+    assert.ok(typeof config[field]==='string' && config[field].trim(),field)
+  }
+  new Intl.NumberFormat(config.locale)
+  assert.match(config.background,/^#[a-f\d]{6}$/i)
+  if(config.instagram)assert.equal(new URL(config.instagram).protocol,'https:')
+  assert.ok(typeof config.autoplay==='boolean' && Number.isInteger(config.intervalMs) && config.intervalMs>0)
+  assert.ok(menu.length && slides.length,'Carta o destacados vacíos')
+  const categories=new Set()
+  for(const [title,items] of menu){
+    assert.ok(title && !categories.has(title) && items.length,'Categoría inválida')
+    categories.add(title)
+    for(const [name,price] of items){
+      assert.ok(name && (price===null || (Number.isFinite(price)&&price>=0&&Number(price.toFixed(2))===price)),'Precio inválido en '+name)
+    }
+  }
+  for(const category of Object.keys(config.notes??{}))assert.ok(categories.has(category),category)
+  for(const [group,item,file,a,b] of slides){
+    assert.ok(Number.isInteger(group)&&Number.isInteger(item)&&Number.isFinite(menu[group]?.[1][item]?.[1])&&a&&b,'Destacado inválido')
+    assert.ok(validSlug(file)&&existsSync(new URL(file+'.webp',config.assets)),'Falta foto de '+file)
+  }
+}
+
+export function render(template,config,logo,{folder,route}){
+  const prefix=route?'..':'.'
+  const values={
+    engine:prefix+'/shared/'+config.engine,
+    product:prefix+'/products/'+folder,
+    name:escapeHTML(config.name),subtitle:escapeHTML(config.subtitle),
+    background:config.background,version:config.version,logo,
+    link:config.instagram?'href="'+escapeHTML(config.instagram)+'" aria-label="Instagram de '+escapeHTML(config.name)+'"':''
+  }
+  return template.replace(/{{(\w+)}}/g,(_,key)=>{
+    assert.ok(Object.hasOwn(values,key),key)
+    return values[key]
+  })
+}
+
+export async function pages(registry){
+  const routes=new Set(['shared','products','assets'])
+  const ids=new Set()
+  const results=[]
+  for(const entry of registry){
+    const {folder,route}=entry
+    assert.ok(validSlug(folder)&&(route===''||validSlug(route))&&!routes.has(route),'Ruta inválida o repetida')
+    routes.add(route)
+    const dir='docs/products/'+folder
+    const {default:config}=await import(pathToFileURL(resolve(dir,'config.js')))
+    const {menu,slides}=await import(pathToFileURL(resolve(dir,'menu.js')))
+    validate(config,menu,slides)
+    assert.ok(!ids.has(config.id),'Identificador de carrito repetido')
+    ids.add(config.id)
+    const engine='docs/shared/'+config.engine
+    for(const file of [engine+'/app.js',engine+'/core.js',engine+'/menu.css',dir+'/theme.css'])assert.ok(existsSync(file),file)
+    for(const sheet of [engine+'/menu.css',dir+'/theme.css']){
+      const url=pathToFileURL(resolve(sheet))
+      for(const [,asset] of read(sheet).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)){
+        assert.ok(existsSync(new URL(asset,url)),'Falta recurso de '+sheet+' '+asset)
+      }
+    }
+    const logo=existsSync(dir+'/logo.svg')?read(dir+'/logo.svg').trim():''
+    const html=render(read('scripts/templates/'+config.engine+'.html'),config,logo,entry)
+    results.push({path:'docs/'+(route?route+'/':'')+'index.html',html})
+  }
+  return results
+}
+
+if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+  for(const {path,html} of await pages(products)){
+    if(process.argv.includes('--check'))assert.equal(read(path),html,'Regenerar '+path+' con npm run build')
+    else{
+      mkdirSync(resolve(path,'..'),{recursive:true})
+      writeFileSync(path,html)
+    }
+    console.log(path)
+  }
+}
