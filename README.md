@@ -6,7 +6,7 @@ Más Vida conserva [su enlace público](https://adsh30.github.io/demo-menu/). La
 
 | Activo | Fuente canónica | Consumidor |
 | --- | --- | --- |
-| Motor 1.1.0 | docs/shared/1.1.0/ y scripts/templates/1.1.0.html | Más Vida y Panas |
+| Motor 1.2.0 | docs/shared/1.2.0/ y scripts/templates/1.2.0.html | Más Vida y Panas |
 | Carta, identidad y recursos | docs/products/mas-vida/ | Entrada raíz |
 | Registro de rutas | scripts/products.js | scripts/build.js |
 
@@ -36,3 +36,5 @@ La configuración, carta y tema están en docs/products/panas-pizza/. La portada
 El cuarto campo opcional de cada fila, {name,label}, agrupa presentaciones por nombre dentro de la categoría. Cada presentación conserva un precio y una posición propios. La carta muestra dos importes por borde sin asignación a tamaños. Se muestran para consulta y quedan fuera del pedido.
 
 Para publicar Panas, ejecutar npm test y node scripts/export-panas.js <directorio-nuevo>. Publicar el contenido generado en la raíz de main de adsh30/demo-panaspizza, con Pages desde esa raíz. Comparar los archivos desplegados con SHA256SUMS.txt. El repositorio de destino contiene solo la distribución. El motor y los datos se mantienen aquí. Actualizar la distribución al cambiar la versión de Panas.
+
+El motor 1.2.0 activa el giro con transition='orbit' en Panas. En teléfono vertical admite gestos en ambos ejes. Más Vida mantiene su transición horizontal. Al verificar la versión, probar la inversión del gesto durante el giro, la selección de tamaño, el panel inferior y la preferencia de movimiento reducido.
