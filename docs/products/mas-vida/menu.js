@@ -1,9 +1,3 @@
-export const brand = {
-  name: 'Más Vida',
-  instagram: 'https://www.instagram.com/masvidarestaurante/',
-  milk: 'Leche completa, de almendras o deslactosada.'
-}
-
 // [nombre, precio en $, detalle]. null indica que el precio no se ve en la carta.
 export const menu = [
  ['Entradas', [
@@ -57,4 +51,3 @@ export const slides = [
  [7,5,'7','Capuccino','pequeño'],
  [8,1,'8','Iced','coffee']
 ]
-
