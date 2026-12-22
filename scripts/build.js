@@ -80,22 +80,29 @@ export async function pages(registry){
     }
     const logo=existsSync(dir+'/logo.svg')?read(dir+'/logo.svg').trim():''
     const html=render(read('scripts/templates/'+config.engine+'.html'),config,logo,entry)
-    results.push({path:'docs/'+(route?route+'/':'')+'index.html',html})
+    if(entry.site){
+      assert.match(entry.site,/^https:\/\/adsh30\.github\.io\/[a-z0-9-]+\/$/)
+      results.push({path:'docs/'+route+'/index.html',html:redirect(entry.site,config.name)})
+    }else results.push({path:'docs/'+(route?route+'/':'')+'index.html',html})
     for(const alias of entry.aliases??[]){
       assert.ok(validSlug(alias)&&!routes.has(alias),'Ruta anterior inválida o repetida')
       routes.add(alias)
-      const target=route?'../'+route+'/':'../'
-      results.push({path:'docs/'+alias+'/index.html',html:`<!doctype html>
-<html lang="es">
-<meta charset="utf-8">
-<title>${escapeHTML(config.name)}</title>
-<script>location.replace('${target}'+location.search+location.hash)</script>
-<a href="${target}">Abrir el menú de ${escapeHTML(config.name)}</a>
-</html>
-`})
+      const target=entry.site??(route?'../'+route+'/':'../')
+      results.push({path:'docs/'+alias+'/index.html',html:redirect(target,config.name)})
     }
   }
   return results
+}
+
+function redirect(target,name){
+  return `<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>${escapeHTML(name)}</title>
+<script>location.replace('${target}'+location.search+location.hash)</script>
+<a href="${target}">Abrir el menú de ${escapeHTML(name)}</a>
+</html>
+`
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
