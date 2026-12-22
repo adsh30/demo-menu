@@ -90,3 +90,21 @@ test('Los dos menús activan el giro y avanzan cada diez segundos',()=>{
  assert.equal(panas.intervalMs,config.intervalMs)
  assert.equal(panas.engine,config.engine)
 })
+
+test('La distribución de Panas incluye el módulo de pasos versionado y su firma de integridad',async()=>{
+ const {mkdtempSync,readFileSync,rmSync}=await import('node:fs')
+ const {tmpdir}=await import('node:os')
+ const {join}=await import('node:path')
+ const {execFileSync}=await import('node:child_process')
+ const {createHash}=await import('node:crypto')
+ const dir=mkdtempSync(join(tmpdir(),'test-panas-'))
+ const output=join(dir,'site')
+ try{
+  execFileSync(process.execPath,['scripts/export-panas.js',output])
+  const html=readFileSync(join(output,'index.html'),'utf8')
+  assert.ok(html.includes('./mascota.js?v='+panas.version))
+  assert.ok(html.includes('mountMascot(config.intervalMs)'))
+  const hash=createHash('sha256').update(readFileSync(join(output,'mascota.js'))).digest('hex')
+  assert.ok(readFileSync(join(output,'SHA256SUMS.txt'),'utf8').includes(hash+'  mascota.js'))
+ }finally{rmSync(dir,{recursive:true,force:true})}
+})

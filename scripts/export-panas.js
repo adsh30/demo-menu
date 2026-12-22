@@ -15,7 +15,11 @@ function add(name,data){
   files.set(name,data)
 }
 const [{html}]=await pages([{folder:config.id,route:''}])
-add('index.html',html.replaceAll('./shared/'+config.engine+'/','./').replaceAll('./products/'+config.id+'/','./').replaceAll('./assets/','./'))
+const entry=html.replace('</script>',` import {mountMascot} from './mascota.js?v=${config.version}'
+ mountMascot(config.intervalMs)
+</script>`)
+assert.ok(entry.includes('mountMascot(config.intervalMs)'))
+add('index.html',entry.replaceAll('./shared/'+config.engine+'/','./').replaceAll('./products/'+config.id+'/','./').replaceAll('./assets/','./'))
 for(const dir of ['docs/shared/'+config.engine,'docs/products/'+config.id]){
   for(const name of readdirSync(dir)){
     if(name==='assets'){
@@ -26,7 +30,7 @@ for(const dir of ['docs/shared/'+config.engine,'docs/products/'+config.id]){
         add('pizza.jpg',readFileSync(join(sheet,'../pizza.jpg')))
         return readFileSync(sheet,'utf8')
       })
-      add(name,code.replaceAll('./assets/','./').replaceAll('url(assets/','url('))
+      add(name,code.replace(/url\(\.\.\/\.\.\/shared\/orbit-[\d.]+\/pizza\.jpg\)/g,'url(pizza.jpg)').replaceAll('./assets/','./').replaceAll('url(assets/','url('))
     }
   }
 }
