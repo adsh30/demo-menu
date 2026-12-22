@@ -29,7 +29,7 @@ Git Flow utiliza feature/* desde develop, integración y pruebas en develop y re
 
 ## Panas Delivery Pizza
 
-[Menú de Panas](https://adsh30.github.io/demo-menu/panas-pizza/) · [Carta de referencia](https://drive.google.com/file/d/1A3MtfZWEtCgyFJwOiCNGJvl5O1FM7OGx/view)
+[Menú de Panas](https://adsh30.github.io/demo-menu/demo-panaspizza/) · [Carta de referencia](https://drive.google.com/file/d/1A3MtfZWEtCgyFJwOiCNGJvl5O1FM7OGx/view)
 
 La configuración, carta y tema están en docs/products/panas-pizza/. La portada opcional (cover), los encabezados (banners), el logo y los personajes proceden del PDF. Los ocho platos del carrusel son imágenes generadas e ilustrativas. El temporizador comienza al entrar. Las mascotas son decorativas y respetan la preferencia de movimiento reducido.
 
