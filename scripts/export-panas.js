@@ -21,7 +21,11 @@ for(const dir of ['docs/shared/'+config.engine,'docs/products/'+config.id]){
     if(name==='assets'){
       for(const file of readdirSync(dir+'/assets'))add(file,readFileSync(dir+'/assets/'+file))
     }else{
-      const code=readFileSync(dir+'/'+name,'utf8')
+      const code=readFileSync(dir+'/'+name,'utf8').replace(/@import url\((\.\.\/\.\.\/shared\/orbit-[\d.]+\/effects\.css)\);/,(_,path)=>{
+        const sheet=join(dir,path)
+        add('pizza.jpg',readFileSync(join(sheet,'../pizza.jpg')))
+        return readFileSync(sheet,'utf8')
+      })
       add(name,code.replaceAll('./assets/','./').replaceAll('url(assets/','url('))
     }
   }

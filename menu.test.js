@@ -83,9 +83,10 @@ test('Panas calcula por presentación y excluye los bordes sin tarifa confirmada
  assert.deepEqual(summary(carta,{'0-12':1,'1-2':1,'2-1':2,'7-1':1}),{count:4,total:42.5})
 })
 
-test('El giro es exclusivo de Panas y mantiene el intervalo de la línea',()=>{
+test('Los dos menús activan el giro y avanzan cada diez segundos',()=>{
  assert.equal(panas.transition,'orbit')
- assert.equal(config.transition,undefined)
+ assert.equal(config.transition,'orbit')
+ assert.ok(config.autoplay && panas.autoplay)
  assert.equal(panas.intervalMs,config.intervalMs)
  assert.equal(panas.engine,config.engine)
 })

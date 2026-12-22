@@ -72,10 +72,13 @@ export async function pages(registry){
     ids.add(config.id)
     const engine='docs/shared/'+config.engine
     for(const file of [engine+'/app.js',engine+'/core.js',engine+'/menu.css',dir+'/theme.css'])assert.ok(existsSync(file),file)
-    for(const sheet of [engine+'/menu.css',dir+'/theme.css']){
-      const url=pathToFileURL(resolve(sheet))
-      for(const [,asset] of read(sheet).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)){
-        assert.ok(existsSync(new URL(asset,url)),'Falta recurso de '+sheet+' '+asset)
+    const sheets=new Set([engine+'/menu.css',dir+'/theme.css'].map(file=>pathToFileURL(resolve(file)).href))
+    for(const sheet of sheets){
+      const url=new URL(sheet)
+      for(const [,asset] of read(url).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)){
+        const resource=new URL(asset,url)
+        assert.ok(existsSync(resource),'Falta recurso de '+sheet+' '+asset)
+        if(resource.pathname.endsWith('.css'))sheets.add(resource.href)
       }
     }
     const logo=existsSync(dir+'/logo.svg')?read(dir+'/logo.svg').trim():''
