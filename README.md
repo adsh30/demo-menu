@@ -1,6 +1,6 @@
 # Línea de menús digitales
 
-Más Vida conserva [su enlace público](https://adsh30.github.io/demo-menu/). La ruta vacía del registro genera docs/index.html. Cada restaurante adicional tendrá una subcarpeta de la misma publicación y podrá usar un QR independiente.
+Más Vida conserva [su enlace público](https://adsh30.github.io/demo-menu/). La ruta vacía del registro genera docs/index.html. Panas se publica en un repositorio independiente. Las rutas antiguas conservan parámetros y fragmentos al redirigir.
 
 ## Fuentes y versiones
 
@@ -29,8 +29,10 @@ Git Flow utiliza feature/* desde develop, integración y pruebas en develop y re
 
 ## Panas Delivery Pizza
 
-[Menú de Panas](https://adsh30.github.io/demo-menu/demo-panaspizza/) · [Carta de referencia](https://drive.google.com/file/d/1A3MtfZWEtCgyFJwOiCNGJvl5O1FM7OGx/view)
+[Menú de Panas](https://adsh30.github.io/demo-panaspizza/) · [Carta de referencia](https://drive.google.com/file/d/1A3MtfZWEtCgyFJwOiCNGJvl5O1FM7OGx/view)
 
 La configuración, carta y tema están en docs/products/panas-pizza/. La portada opcional (cover), los encabezados (banners), el logo y los personajes proceden del PDF. Los ocho platos del carrusel son imágenes generadas e ilustrativas. El temporizador comienza al entrar. Las mascotas son decorativas y respetan la preferencia de movimiento reducido.
 
 El cuarto campo opcional de cada fila, {name,label}, agrupa presentaciones por nombre dentro de la categoría. Cada presentación conserva un precio y una posición propios. La carta muestra dos importes por borde sin asignación a tamaños. Se muestran para consulta y quedan fuera del pedido.
+
+Para publicar Panas, ejecutar npm test y node scripts/export-panas.js <directorio-nuevo>. Publicar el contenido generado en la raíz de main de adsh30/demo-panaspizza, con Pages desde esa raíz. Comparar los archivos desplegados con SHA256SUMS.txt. El repositorio de destino contiene solo la distribución. El motor y los datos se mantienen aquí. Actualizar la distribución al cambiar la versión de Panas.
